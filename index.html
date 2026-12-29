@@ -21,7 +21,6 @@ tr.done td{opacity:.5}tr.group td{background:var(--soft);font-weight:600}
 <body>
 <main>
 <h1>Sortie des sites en anglais US</h1>
-<p class="mut">Du 29 décembre 2026 au <b>10 février 2027</b>. Proposition établie à partir du rétro-planning Production &amp; Marketing. <span id="count"></span></p>
 
 <style>
 .g{padding:12px;min-width:640px}.r{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;margin:5px 0;font-size:13px}
@@ -86,8 +85,6 @@ function render(){
  $("prep").innerHTML='<tr><th></th><th>Tâche</th><th>Équipe</th><th>Pour le</th></tr>'+prep.map(([g,l])=>`<tr class="group"><td colspan="4">${g}</td></tr>`+l.map(([id,t,e,d,n,a])=>`<tr class="${done[id]?"done":""}"><td class="c">${box(id,t)}</td><td>${t}${n?`<small>${n}</small>`:""}</td><td>${e}</td><td class="d">${d}</td></tr>`).join("")).join("");
  const all=names.concat(extra),span=all.length+2;
  $("sites").innerHTML=`<tr><th>Tâche</th><th>Équipe</th>${all.map(n=>`<th>${esc(n)}${kind[n]?`<small>${kind[n]}</small>`:""}</th>`).join("")}</tr>`+steps.map(([g,dates,l])=>`<tr class="group"><td colspan="2">${g}</td>${all.map((n,i)=>`<td class="d">${dates[i]||"à dater"}</td>`).join("")}</tr>`+l.map(([id,t,e,a,only])=>`<tr><td>${t}</td><td>${e}</td>${all.map(n=>`<td>${only&&n!==only?"–":box(id+"|"+n,t+" – "+n)}</td>`).join("")}</tr>`).join("")).join("");
- const boxes=[...document.querySelectorAll("[data-k]")];
- $("count").textContent=boxes.filter(b=>b.checked).length+" / "+boxes.length+" cases cochées.";
 }
 document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){done[k]=e.target.checked;save("us-done",done);render()}});
 $("add").addEventListener("submit",e=>{e.preventDefault();const n=$("name").value.trim();if(n&&!names.concat(extra).includes(n)){extra.push(n);save("us-extra",extra);render()}$("name").value=""});
