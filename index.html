@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Planning sites US byNativ</title>
+<meta name="claude:search" content="Rétro-planning de sortie de sites en anglais US jusqu'au 10 février 2027. Il sépare la préparation commune des tâches répétées à chaque site, avec cases à cocher, frise des phases et ajout de sites.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2329;--mut:#646d76;--line:#e2dfd7;--a:#0f6b6e;--b:#a4501c;--soft:#e7f1f0}
+@media (prefers-color-scheme:dark){:root{--bg:#15181b;--card:#1e2327;--ink:#e8e6e1;--mut:#9aa3ab;--line:#333a40;--a:#5cc4c2;--b:#e8955c;--soft:#1f3233}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}h1{margin:0 0 4px;font-size:26px}h2{margin:34px 0 10px;font-size:19px}h3{margin:18px 0 6px;font-size:15px}
+p{margin:4px 0}.mut,small{color:var(--mut)}small{display:block;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}tr:first-child>*{border-top:0}th{font-size:12px;color:var(--mut)}
+.c{width:34px}.d{white-space:nowrap;font-variant-numeric:tabular-nums}input[type=checkbox]{width:17px;height:17px;accent-color:var(--a)}
+tr.done td{opacity:.5}tr.group td{background:var(--soft);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Sortie des sites en anglais US</h1>
+<p class="mut">Du 29 décembre 2026 au <b>10 février 2027</b>. Proposition établie à partir du rétro-planning Production &amp; Marketing. <span id="count"></span></p>
+
+<style>
+.g{padding:12px;min-width:640px}.r{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+.t{position:relative;height:20px}.bar{position:absolute;top:2px;height:16px;border-radius:4px;background:var(--a)}.bar.s{background:var(--b)}
+.ax{position:relative;height:18px;font-size:11px;color:var(--mut)}.ax span{position:absolute}
+</style>
+<h2>Vue d'ensemble</h2>
+<div class="card"><div class="g" id="gantt"></div></div>
+
+<style>.warn{border-left:4px solid var(--b);padding:10px 14px;margin-top:14px}.warn li{margin:3px 0}</style>
+<div class="card warn"><b>Points à arbitrer</b><ul>
+<li>La Tech annonce les sites US pour fin janvier (à confirmer). Le socle est calé au 29/01 : un retard décale directement la Thaïlande (prod le 05/02) et l'Égypte (prod le 10/02).</li>
+<li>« Sélectionner les programmes » était prévu fin janvier : avancé au 15/01 (Thaïlande) et au 22/01 (Égypte).</li>
+<li>Le SEA doit être préparé 3 semaines à 1 mois avant l'ouverture, donc avant que les URL programmes soient disponibles.</li>
+</ul></div>
+
+<h2>1. Préparation, avant le premier site</h2>
+<div class="card"><table id="prep"></table></div>
+
+<style>.add{display:flex;gap:8px;margin-top:10px}.add input{padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.add button{padding:7px 12px;border:0;border-radius:6px;background:var(--a);color:var(--card);cursor:pointer}#sites td+td+td,#sites th+th+th{text-align:center}#sites td:first-child{min-width:240px}</style>
+<h2>2. Tâches répétées à chaque site</h2>
+<p>Deux sites tests, sans site anglais en production à ce jour : la <b>Thaïlande</b> (agence partenaire) puis l'<b>Égypte</b> (agence byNativ, teste la traduction Galaxy).</p>
+<p class="mut">Une colonne par site, à cocher au fur et à mesure.</p>
+<div class="card"><table id="sites"></table></div>
+<form class="add" id="add"><input id="name" placeholder="Nom d'un autre site" aria-label="Nom d'un autre site"><button>Ajouter le site</button></form>
+
+<p class="mut" style="margin-top:14px">Les coches sont enregistrées dans ce navigateur uniquement.</p>
+</main>
+<script>
+// [id, tâche, équipe, échéance, note, ajout]
+const prep=[
+["A. Cadrage et décisions",[
+["p2","Confirmer les partenaires prêts, leurs disponibilités et leurs offres US","Production (Clément)","08/01","En cours"],
+["p3","Recueillir les besoins SEO, SEA, Com et éditorial","Production + Marketing","08/01"],
+["p4","Trancher les règles communes : vols domestiques, noms d'hôtels, logement chez l'habitant, formats Essentiel / Incontournable","Production + Com","08/01"],
+["p6","Demander le compte bancaire en USD","Comptabilité","08/01"]]],
+["B. Socle technique",[
+["p7","Valider la méthode de traduction (test Claude / WPML) et le glossaire","Tech","08/01","",1],
+["p8","Traduire l'interface Galaxy","Tech","29/01"],
+["p9","Traduire la base de données Galaxy","Tech","29/01","En cours"],
+["p10","Possibilité de payer en USD sur l'espace client","Tech","29/01"],
+["p11","Traduire myNativ : espace client, e-mails, carnet de voyage, devis","Tech","29/01"],
+["p14","Configurer le SEO technique : hreflang, maillage, sitemaps","SEO","29/01","À voir avec TGF"]]],
+["C. Offre, juridique et service client",[
+["p15","Confirmer le prix et le mark-up avec Anne et Stéphan","Prod + Direction + Tech","15/01"],
+["p16","Vérifier la couverture juridique, Seller of Travel et l'adhésion ASTA","Direction","22/01"],
+["p17","Valider l'assurance voyage des résidents US","Direction","22/01"],
+["p18","Passer l'assistance de 7j/7 à 24/7","Direction","22/01"],
+["p19","Constituer l'équipe de conseillers US et traduire les formations","Clément (CDC)","22/01"]]],
+["D. Marketing et méthode de contenu",[
+["p20","Définir le ton, les titres de programmes et le storytelling US","Marketing / Com","08/01"],
+["p21","Faire valider par le SEO le prompt des infos pratiques (exemple Égypte)","Production + SEO","08/01","Vols, santé, sécurité, visa"],
+["p22","Préparer la réassurance : Trustpilot, avis en anglais, garanties, caution","Marketing / Com","22/01"],
+["p23","Adapter le planning éditorial et de communication","Marketing / Com","22/01"]]]];
+const names=["Thaïlande","Égypte"],kind={"Égypte":"agence byNativ","Thaïlande":"partenaire"};
+// [étape, dates par site, tâches]
+const steps=[
+["1. Cadrage du site",["15/01","22/01"],[["s1","Rendez-vous avec l'agence ou le partenaire","Prod + Clément"],["s2","Sélectionner 3 à 6 programmes à adapter","Production"],["s3","Transmettre au SEO / SEA : destinations, programmes, envies / régions, vocabulaire","Production + SEO"],["s4","Lancer la préparation des campagnes SEA","SEA"]]],
+["2. Traduction",["01/02","05/02"],[["s7","Lancer la traduction automatique des pages","Tech"],["s16","Traduction des programmes","Production"],["s8","Traduction SEO","SEO"],["s9","Vérifier et corriger les traductions","Production + Marketing"],["s15","Tester la traduction Galaxy (interface et base de données)","Tech",0,"Égypte"]]],
+["3. Intégration et contrôle",["03/02","08/02"],[["s11","Crawl technique avant mise en prod et corrections","SEO"]]],
+["4. Mise en production",["05/02","10/02"],[["s12","Mettre le site en production","Tech",1],["s13","Crawl après mise en prod et corrections","SEO"],["s14","Activer les campagnes SEA","SEA",1]]]];
+
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=load("us-done",{}),extra=load("us-extra",[]);
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const box=(k,l)=>`<input type="checkbox" data-k="${esc(k)}" aria-label="${esc(l)}" ${done[k]?"checked":""}>`;
+function render(){
+ $("prep").innerHTML='<tr><th></th><th>Tâche</th><th>Équipe</th><th>Pour le</th></tr>'+prep.map(([g,l])=>`<tr class="group"><td colspan="4">${g}</td></tr>`+l.map(([id,t,e,d,n,a])=>`<tr class="${done[id]?"done":""}"><td class="c">${box(id,t)}</td><td>${t}${n?`<small>${n}</small>`:""}</td><td>${e}</td><td class="d">${d}</td></tr>`).join("")).join("");
+ const all=names.concat(extra),span=all.length+2;
+ $("sites").innerHTML=`<tr><th>Tâche</th><th>Équipe</th>${all.map(n=>`<th>${esc(n)}${kind[n]?`<small>${kind[n]}</small>`:""}</th>`).join("")}</tr>`+steps.map(([g,dates,l])=>`<tr class="group"><td colspan="2">${g}</td>${all.map((n,i)=>`<td class="d">${dates[i]||"à dater"}</td>`).join("")}</tr>`+l.map(([id,t,e,a,only])=>`<tr><td>${t}</td><td>${e}</td>${all.map(n=>`<td>${only&&n!==only?"–":box(id+"|"+n,t+" – "+n)}</td>`).join("")}</tr>`).join("")).join("");
+ const boxes=[...document.querySelectorAll("[data-k]")];
+ $("count").textContent=boxes.filter(b=>b.checked).length+" / "+boxes.length+" cases cochées.";
+}
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){done[k]=e.target.checked;save("us-done",done);render()}});
+$("add").addEventListener("submit",e=>{e.preventDefault();const n=$("name").value.trim();if(n&&!names.concat(extra).includes(n)){extra.push(n);save("us-extra",extra);render()}$("name").value=""});
+const t0=Date.UTC(2026,11,29),T=Date.UTC(2027,1,10)-t0,pos=s=>{const[d,m]=s.split("/").map(Number);return (Date.UTC(m==12?2026:2027,m-1,d)-t0)/T*100};
+const bars=[["A. Cadrage","29/12","08/01"],["B. Socle technique","04/01","29/01"],["C. Offre et juridique","04/01","22/01"],["D. Marketing","04/01","22/01"],["Thaïlande","11/01","05/02",1],["Égypte","18/01","10/02",1]];
+$("gantt").innerHTML='<div class="r"><span></span><div class="ax">'+["04/01","11/01","18/01","25/01","01/02"].map(d=>`<span style="left:${pos(d)}%">${d}</span>`).join("")+'<span style="right:0">10/02</span></div></div>'+bars.map(([n,a,b,s])=>`<div class="r"><span>${n}</span><div class="t"><div class="bar${s?" s":""}" style="left:${pos(a)}%;width:${pos(b)-pos(a)}%" title="${a} → ${b}"></div></div></div>`).join("");
+render();
+</script>
+</body>
+</html>
