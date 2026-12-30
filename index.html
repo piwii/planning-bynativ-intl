@@ -36,7 +36,7 @@ tr.done td{opacity:.5}tr.group td{background:var(--soft);font-weight:600}
 <style>.add{display:flex;gap:8px;margin-top:10px}.add input{padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.add button{padding:7px 12px;border:0;border-radius:6px;background:var(--a);color:var(--card);cursor:pointer}#sites td+td+td,#sites th+th+th{text-align:center}#sites td:first-child{min-width:240px}</style>
 <h2>2. Tâches répétées à chaque site</h2>
 <p>Deux sites tests, sans site anglais en production à ce jour : la <b>Thaïlande</b> (agence partenaire) puis l'<b>Égypte</b> (agence byNativ, teste la traduction Galaxy).</p>
-<p class="mut">Une colonne par site, à cocher au fur et à mesure.</p>
+<p class="mut">Une colonne par site, à cocher au fur et à mesure. Dates de la Thaïlande à confirmer (retour d'Alice à partir du 04/01).</p>
 <div class="card"><table id="sites"></table></div>
 <form class="add" id="add"><input id="name" placeholder="Nom d'un autre site" aria-label="Nom d'un autre site"><button>Ajouter le site</button></form>
 
@@ -48,7 +48,7 @@ const prep=[
 ["A. Cadrage et décisions",[
 ["p2","Confirmer les partenaires prêts, leurs disponibilités et leurs offres US","Production (Clément)","08/01","En cours"],
 ["p3","Recueillir les besoins SEO, SEA, Com et éditorial","Production + Marketing","08/01"],
-["p4","Trancher les règles communes : vols domestiques, noms d'hôtels, logement chez l'habitant, formats Essentiel / Incontournable","Production + Com","08/01"],
+["p4","Trancher les règles communes : vols domestiques, noms d'hôtels, logement chez l'habitant, formats Essentiel / Incontournable, nomenclature des titres","Production + Com","08/01","Livraison des recommandations confirmée pour le 08/01"],
 ["p6","Demander le compte bancaire en USD","Comptabilité","08/01"]]],
 ["B. Socle technique",[
 ["p7","Valider la méthode de traduction (test Claude / WPML) et le glossaire","Tech","08/01","",1],
@@ -58,20 +58,19 @@ const prep=[
 ["p11","Traduire myNativ : espace client, e-mails, carnet de voyage, devis","Tech","29/01"],
 ["p14","Configurer le SEO technique : hreflang, maillage, sitemaps","SEO","29/01","À voir avec TGF"]]],
 ["C. Offre, juridique et service client",[
-["p15","Confirmer le prix et le mark-up avec Anne et Stéphan","Prod + Direction + Tech","15/01"],
 ["p16","Vérifier la couverture juridique, Seller of Travel et l'adhésion ASTA","Direction","22/01"],
 ["p17","Valider l'assurance voyage des résidents US","Direction","22/01"],
 ["p18","Passer l'assistance de 7j/7 à 24/7","Direction","22/01"],
 ["p19","Constituer l'équipe de conseillers US et traduire les formations","Clément (CDC)","22/01"]]],
 ["D. Marketing et méthode de contenu",[
-["p20","Définir le ton, les titres de programmes et le storytelling US","Marketing / Com","08/01"],
-["p21","Faire valider par le SEO le prompt des infos pratiques (exemple Égypte)","Production + SEO","08/01","Vols, santé, sécurité, visa"],
+["p20","Définir le ton et le storytelling US","Marketing / Com","08/01"],
+["p21","Faire valider par le SEO le prompt des infos pratiques (exemple Égypte)","Production + SEO","08/01","Vols, santé, sécurité, visa. Livraison du prompt validé confirmée pour le 08/01"],
 ["p22","Préparer la réassurance : Trustpilot, avis en anglais, garanties, caution","Marketing / Com","22/01"],
 ["p23","Adapter le planning éditorial et de communication","Marketing / Com","22/01"]]]];
-const names=["Thaïlande","Égypte"],kind={"Égypte":"agence byNativ","Thaïlande":"partenaire"};
+const names=["Thaïlande","Égypte"],kind={"Égypte":"agence byNativ · Ninon","Thaïlande":"partenaire · Alice"};
 // [étape, dates par site, tâches]
 const steps=[
-["1. Cadrage du site",["15/01","22/01"],[["s1","Rendez-vous avec l'agence ou le partenaire","Prod + Clément"],["s2","Sélectionner 3 à 6 programmes à adapter","Production"],["s3","Transmettre au SEO / SEA : destinations, programmes, envies / régions, vocabulaire","Production + SEO"],["s4","Lancer la préparation des campagnes SEA","SEA"]]],
+["1. Cadrage du site",["15/01","22/01"],[["s1","Rendez-vous avec l'agence ou le partenaire","Prod + Clément"],["s2","Sélectionner 3 à 6 programmes à adapter","Production"],["s17","Livrer les recommandations de pricing de la destination","Production"],["s18","Livrer les titres des programmes","Production + Com"],["s3","Transmettre au SEO / SEA : destinations, programmes, envies / régions, vocabulaire","Production + SEO"],["s4","Lancer la préparation des campagnes SEA","SEA"]]],
 ["2. Traduction",["01/02","05/02"],[["s7","Lancer la traduction automatique des pages","Tech"],["s16","Traduction des programmes","Production"],["s8","Traduction SEO","SEO"],["s9","Vérifier et corriger les traductions","Production + Marketing"],["s15","Tester la traduction Galaxy (interface et base de données)","Tech",0,"Égypte"]]],
 ["3. Intégration et contrôle",["03/02","08/02"],[["s11","Crawl technique avant mise en prod et corrections","SEO"]]],
 ["4. Mise en production",["05/02","10/02"],[["s12","Mettre le site en production","Tech",1],["s13","Crawl après mise en prod et corrections","SEO"],["s14","Activer les campagnes SEA","SEA",1]]]];
